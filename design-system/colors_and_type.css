@@ -1,0 +1,401 @@
+/* ============================================================
+   MONAD DESIGN SYSTEM — DECK EDITION (MDS 2026.1)
+   Light-mode tokens, scaled for 1920×1080 slide canvases.
+   Source: MDS 2026.1 figma file.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@300;400;500;700&display=swap");
+
+/* Brand display family — licensed Britti Sans Variable, supplied by user. */
+@font-face {
+  font-family: "Britti Sans Variable";
+  src: url("fonts/britti-sans-variable.woff2") format("woff2-variations"),
+       url("fonts/britti-sans-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Albra Grotesk remains proprietary and falls through to Inter for now. */
+:root {
+  --font-display: "Britti Sans Variable", "Britti Sans", "Inter", system-ui, sans-serif;
+  --font-body:    "Inter", "Albra Grotesk", system-ui, sans-serif;
+  --font-mono:    "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* ─────────────── BRAND PRIMITIVES ─────────────── */
+:root {
+  /* Monad Purple — the only signature color */
+  --mp-50:  #F0EEFF;
+  --mp-100: #DDD7FE;
+  --mp-200: #BFB5FF;   /* note: figma hex shows #BFBFF (typo) — corrected to #BFB5FF */
+  --mp-300: #9F8FFF;
+  --mp-400: #8270FF;
+  --mp-500: #6E54FF;   /* PRIMARY — buttons, links, brand accent */
+  --mp-600: #5740D6;
+  --mp-700: #4230AA;
+  --mp-800: #2E2178;
+  --mp-900: #1C1449;
+
+  /* Neutral / "brand neutral" greys (Snow → Black) */
+  --white:  #FFFFFF;
+  --grey-50:  #FBFAF9;   /* warm paper white — primary slide bg */
+  --grey-100: #F4F4F8;
+  --grey-200: #E9E9F5;
+  --grey-300: #DADAE8;
+  --grey-400: #C7C7D6;
+  --grey-500: #AAAABF;
+  --grey-600: #727285;
+  --grey-700: #565666;
+  --grey-800: #353542;
+  --grey-900: #1F1F23;
+  --grey-925: #16161A;
+  --grey-950: #0F0F12;
+  --grey-1000: #0A0A0D;
+  --black:  #000000;
+
+  /* Dark-ink token (used for primary text on light bg in figma — #26262B) */
+  --ink:       #26262B;
+  --ink-muted: #727285;
+  --ink-faint: #AAAABF;
+
+  /* Tailwind extras present in MDS for status / charts */
+  --blue-100:  #DBEAFE;   --blue-300:  #93C5FD;   --blue-500:  #3B82F6;
+  --blue-600:  #2563EB;   --blue-950:  #172554;
+  --green-100: #DCFCE7;   --green-300: #86EFAC;   --green-500: #22C55E;
+  --green-600: #16A34A;   --green-950: #052E16;
+  --red-100:   #FEE2E2;   --red-300:   #FCA5A5;   --red-500:   #EF4444;
+  --red-600:   #DC2626;   --red-950:   #450A0A;
+  --yellow-100:#FEF9C3;   --yellow-300:#FDE047;   --yellow-500:#EAB308;
+  --yellow-600:#CA8A04;   --yellow-950:#422006;
+
+  /* Alpha / overlay primitives */
+  --w06: rgba(255,255,255,0.06);  --w08: rgba(255,255,255,0.08);
+  --w10: rgba(255,255,255,0.10);  --w12: rgba(255,255,255,0.12);
+  --w20: rgba(255,255,255,0.20);  --w40: rgba(255,255,255,0.40);
+  --w60: rgba(255,255,255,0.60);
+  --b04: rgba(0,0,0,0.04);        --b08: rgba(0,0,0,0.08);
+  --b10: rgba(0,0,0,0.10);        --b12: rgba(0,0,0,0.12);
+  --b20: rgba(0,0,0,0.20);        --b40: rgba(0,0,0,0.40);
+  --b60: rgba(0,0,0,0.60);
+
+  /* ─── SEMANTIC LIGHT-MODE TOKENS (decks default) ─── */
+  --bg:           var(--grey-50);     /* slide canvas */
+  --bg-elev:      var(--white);       /* card / inner surface */
+  --bg-sunken:    var(--grey-100);    /* muted block bg */
+  --bg-quote:     var(--grey-925);    /* dark inverted block */
+  --bg-brand:     var(--mp-500);
+
+  --fg:           var(--ink);         /* primary headline + body */
+  --fg-muted:     var(--ink-muted);   /* secondary / supporting copy */
+  --fg-faint:     var(--ink-faint);   /* eyebrows, fig-marks, hairline labels */
+  --fg-on-brand:  var(--white);
+  --fg-link:      var(--mp-500);
+
+  --border:       var(--grey-200);
+  --border-strong:var(--grey-300);
+  --border-dark:  #26262B;            /* used in compositions */
+  --border-brand: var(--mp-500);
+
+  /* Gradients
+     RULE: NEVER use purple/brand-color gradients. Brand purple (--mp-*)
+     must always be a flat fill — gradients of it read as cheap and
+     dilute the mark. Only neutral fades (transparent → grey) are
+     allowed, and only as protective scrims behind text. */
+  --gradient-protect-bottom:
+    linear-gradient(to bottom, transparent 0%, var(--grey-1000) 75%);
+}
+
+/* ─────────────── SHADOWS / ELEVATION ─────────────── */
+:root {
+  /* This system ships no buttons or form fields. Only card-tier and
+     elevated-tier shadows remain. */
+  --shadow-card:      0 1px 2px rgba(0,0,0,0.04),
+                      0 8px 24px -8px rgba(15,15,18,0.08);
+  --shadow-elevated:  0 12px 32px -12px rgba(15,15,18,0.18),
+                      0 2px 6px rgba(15,15,18,0.06);
+}
+
+/* ─────────────── SPACING SYSTEM (4px base) ─────────────── */
+:root {
+  --s-1:  4px;   --s-2:  8px;   --s-3:  12px;  --s-4:  16px;
+  --s-5:  20px;  --s-6:  24px;  --s-8:  32px;  --s-10: 40px;
+  --s-12: 48px;  --s-16: 64px;  --s-20: 96px;  --s-24: 128px;
+
+  --radius-xs: 4px;
+  --radius-sm: 5px;     /* the canonical MDS card radius */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+}
+
+/* ─────────────── TYPE SCALE ───────────────
+   Web defaults LEFT in comments; deck values are scaled ~1.6×
+   so the smallest body line is ≥24px on a 1920×1080 slide. */
+:root {
+  /* DECK SCALE (use these in slide layouts) */
+  --t-display:      180px;  /* hero (slide 1 only). web ~96–128px */
+  --t-h1:           120px;  /* section-header / closing display. web 56px */
+  --t-h2:           80px;   /* slide title (default). web 44px */
+  --t-h3:           64px;   /* big quote / pull-copy. web 32px */
+  --t-h4:           48px;   /* card title. web 24px */
+  --t-h5:           36px;   /* subsection. web 20px */
+  --t-body-lg:      26px;   /* lede / pull copy. web 18px */
+  --t-body:         22px;   /* default body. web 16px */
+  --t-body-sm:      20px;   /* caption-ish. web 14px */
+  --t-eyebrow:      20px;   /* mono hairline labels. web 11–12px */
+  --t-fig-mark:     16px;   /* fig.01, version stamps. web 11px */
+
+  /* Web/UI scale (ui_kit + components reuse the original sizes) */
+  --t-web-display:  96px;
+  --t-web-h1:       48px;
+  --t-web-h2:       36px;
+  --t-web-h3:       30px;
+  --t-web-h4:       24px;
+  --t-web-h5:       20px;
+  --t-web-body-lg:  18px;
+  --t-web-body:     16px;
+  --t-web-body-sm:  14px;
+  --t-web-body-xs:  12px;
+  --t-web-mono-sm:  11px;
+
+  /* Tracking */
+  --tr-display: -0.030em;
+  --tr-h1:      -0.015em;
+  --tr-h2:      -0.010em;
+  --tr-h3:      -0.005em;
+  --tr-h4:      -0.0025em;
+  --tr-mono-eyebrow: 0.150em;  /* MDS uses ~1.5px @ 11px = .136em — round to .15 */
+  --tr-mono-label:   0.080em;
+}
+
+/* ─────────────── SEMANTIC TYPE CLASSES ─────────────── */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-display);
+  line-height: 0.95;
+  letter-spacing: var(--tr-display);
+  color: var(--fg);
+}
+.t-h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h1);
+  line-height: 1.0;
+  letter-spacing: var(--tr-h1);
+  color: var(--fg);
+}
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h2);
+  line-height: 1.05;
+  letter-spacing: var(--tr-h2);
+  color: var(--fg);
+}
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h3);
+  line-height: 1.1;
+  letter-spacing: var(--tr-h3);
+  color: var(--fg);
+}
+.t-h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h4);
+  line-height: 1.15;
+  letter-spacing: var(--tr-h4);
+  color: var(--fg);
+}
+.t-h5 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h5);
+  line-height: 1.2;
+  color: var(--fg);
+}
+.t-body-lg {
+  font-family: var(--font-body);
+  font-size: var(--t-body-lg);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.t-body {
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.t-body-sm {
+  font-family: var(--font-body);
+  font-size: var(--t-body-sm);
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+/* The signature MDS hairline label — uppercase mono w/ wide tracking.
+   Used as eyebrow ("00 · PROTOCOL"), fig-marks, status strips. */
+.t-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--t-eyebrow);
+  line-height: 1.2;
+  letter-spacing: var(--tr-mono-eyebrow);
+  color: var(--fg-faint);
+  text-transform: uppercase;
+}
+.t-fig-mark {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--t-fig-mark);
+  line-height: 1.2;
+  letter-spacing: var(--tr-mono-eyebrow);
+  color: var(--fg-faint);
+  text-transform: uppercase;
+}
+.t-mono-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--t-body-sm);
+  line-height: 1.2;
+  letter-spacing: var(--tr-mono-label);
+  text-transform: uppercase;
+}
+
+/* ─────────────── DARK SECTION (for 1-2 slides per deck) ─────────────── */
+.theme-dark {
+  --bg:        var(--grey-1000);
+  --bg-elev:   var(--grey-925);
+  --bg-sunken: var(--grey-950);
+  --fg:        var(--white);
+  --fg-muted:  var(--grey-400);
+  --fg-faint:  var(--grey-600);
+  --border:    rgba(255,255,255,0.10);
+  --border-strong: rgba(255,255,255,0.20);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ─────────────── BASE ─────────────── */
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   CANVAS PRESETS
+
+   The system supports three output shapes: slide, one-pager doc,
+   web. They share tokens but use different type scales and frame
+   sizes. Wrap the root element in `.canvas--<kind>`.
+
+       <div class="canvas canvas--slide">  …1920×1080 deck slide
+       <div class="canvas canvas--doc">    …A4 one-pager (1654×2339 @ 200dpi)
+       <div class="canvas canvas--web">    …web/marketing fluid
+
+   `.canvas--slide` is the default scale (no extra rules — the
+   `--t-*` tokens above are already deck-tuned).
+   ────────────────────────────────────────────────────────────────── */
+
+.canvas {
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.canvas--slide {
+  width: 1920px;
+  height: 1080px;
+  padding: 96px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* One-pager doc canvas. A4 at 200dpi keeps the same physical
+   proportions as a printed page while leaving room for crisp
+   on-screen rendering. */
+.canvas--doc {
+  width: 1654px;
+  min-height: 2339px;
+  padding: 128px 112px;            /* generous side margins; tighter top/bottom set below */
+  padding-top: 96px;
+  padding-bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  /* DOC TYPE SCALE — overrides the deck scale inside this canvas. */
+  --t-display:  64px;
+  --t-h1:       44px;
+  --t-h2:       32px;   /* default doc title */
+  --t-h3:       24px;
+  --t-h4:       20px;
+  --t-h5:       18px;
+  --t-body-lg:  16px;
+  --t-body:     14px;
+  --t-body-sm:  12px;
+  --t-eyebrow:  11px;
+  --t-fig-mark: 10px;
+  /* Tracking softens slightly at smaller sizes. */
+  --tr-display: -0.020em;
+  --tr-h1:      -0.012em;
+  --tr-h2:      -0.008em;
+  --tr-h3:      -0.005em;
+  --tr-h4:       0;
+}
+
+/* Vertical rhythm between section blocks inside a doc canvas.
+   Use `<section>` (or any `[data-section]`) as the block unit. */
+.canvas--doc > section + section,
+.canvas--doc > [data-section] + [data-section] {
+  margin-top: 48px;
+}
+
+.canvas--web {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 0 64px;
+  /* Web scale already lives under --t-web-* — this canvas
+     just keeps the deck scale from spilling onto a web page. */
+  --t-display:  var(--t-web-display);
+  --t-h1:       var(--t-web-h1);
+  --t-h2:       var(--t-web-h2);
+  --t-h3:       var(--t-web-h3);
+  --t-h4:       var(--t-web-h4);
+  --t-h5:       var(--t-web-h5);
+  --t-body-lg:  var(--t-web-body-lg);
+  --t-body:     var(--t-web-body);
+  --t-body-sm:  var(--t-web-body-sm);
+}
+
+/* ─────────────── PRINT (one-pagers) ─────────────── */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html, body { background: #fff; }
+  .canvas--doc {
+    width: 100%;
+    min-height: auto;
+    box-shadow: none;
+    /* @page handles the physical margins; the canvas just lays out
+       inside that. Switch to mm-based padding so it matches the
+       printer's geometry instead of CSS pixels. */
+    padding: 18mm 16mm;
+    -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+  }
+  /* Each canvas--doc gets its own page if you stack multiple. */
+  .canvas--doc + .canvas--doc { page-break-before: always; }
+  /* Hide on-screen-only chrome like the design-system frame. */
+  .no-print { display: none !important; }
+}
